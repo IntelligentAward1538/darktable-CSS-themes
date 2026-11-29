@@ -7,8 +7,8 @@
 - Install all files in the correct directories
 
 ## <b>Installation:</b>
-To enjoy the latest version, download the files from the main branch.<br>
-<details><summary>main branch</summary><img width="1345" height="676" alt="Captura_0" src="https://github.com/user-attachments/assets/b1b86b34-8dd3-4b64-9e36-ad2edc2f56f2" /></details>
+To enjoy the latest version, download the files from the [main branch](https://github.com/IntelligentAward1538/darktable-CSS-themes/archive/refs/heads/main.zip).<br>
+
 1. Place the CSS files in the darktable themes directory:<br>
    ```[installation directory]\share\darktable\themes\```<br>
 2.  This themes uses its own images which must be placed in:<br>
