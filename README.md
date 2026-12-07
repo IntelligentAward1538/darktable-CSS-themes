@@ -1,9 +1,13 @@
-# Metal Pack: theme Collection for darktable 5.6+
+# Metal Pack: Themes for darktable 5.8.0
+
+## What's different from version 5.6?
+
+Essentially, the code has been adapted to the modifications in the history and darkroom mask modules that were incorporated in the latest Nightly builds prior to the release of DT 5.8.<br>
 
 ## <b>Requirements:</b>
 
-- Minimum version: darktable 5.6.0
-- Recommended version: darktable 5.6.2 / 5.7.0
+- Minimum version: darktable 5.7.0+2376
+- Recommended version: darktable 5.8.0
 - Install all files in the correct directories
 
 ## <b>Installation:</b>
@@ -19,14 +23,15 @@ To enjoy the latest version, download the files from the [main branch](https://g
 
 ## <b>Compatibility:</b>
 
-Tested on Windows 10 with darktable 5.7.0+1175<sup>(2)</sup> and a QHD screen.<br>
+Tested on Windows 10 and a QHD screen.<br>
 For proper display do not activate the theme modifiers included from version 5.6.2 onwards.<br>
 If the font is not what you expect, check the font names in the font-family lines.<br>
 If the interface appears distorted compared to the screenshots, check the following sections in the program's main settings:<br>
 - font size in points<br>
 - GUI controls and text DPI<br>
 The latter depends on your resolution and the size of your monitor in inches. <br>
-<img width="663" height="386" alt="Captura6" src="https://github.com/user-attachments/assets/4b9bf793-f1c3-4ef3-83db-a0652f7f0239" />
+
+<img width="658" height="375" alt="Captura_05" src="https://github.com/user-attachments/assets/fd6fcc9a-449c-4b3f-80a2-073d2aeed918" />
 
 A different appearance has been intentionally defined depending on the states of the elements:<br>
 - Photo selected/not selected.<br>
@@ -36,10 +41,9 @@ A different appearance has been intentionally defined depending on the states of
 
 It probably took you a while to get used to darktable. Take some time to familiarize yourself with how this themes works.<br>
 
-
 ## <b>Further information and practical tips:</b>
 
-To make the most of this feature, it is important to be familiar with some of darktable’s default keyboard shortcuts:<br>
+To get the most out of it, it's a good idea to familiarize yourself with some of darktable's default keyboard shortcuts:<br>
 -	```Click``` activates the image and selects it<br>
 -	```Ctrl+Click``` Selects/Deselects<br>
 -	```Ctrl+A``` Selects all<br>
@@ -51,6 +55,8 @@ To make the most of this feature, it is important to be familiar with some of da
 -	```b``` shows/hides the panel folds<br>
 -	```tab``` hides/shows all panels<br>
 -	```F11``` full/normal window<br>
+-  The ```d``` key takes you to the darkroom<br>
+-  The ```l``` key takes you to the light table<br>
 
 # 1) ___Dark Metal___<br>
 ### Design with a dark, polished metallic finish, clearly defined areas and featuring contrasting <sup>(1)</sup>
@@ -72,14 +78,12 @@ Different backgrounds and borders have also been chosen depending on the full vi
 		- Black background.<br>
 
 ## <b>DM Screenshots:</b> 
-<p align="center"><img width="2560" height="1440" alt="Captura_01" src="https://github.com/user-attachments/assets/96a3d0a0-ecf3-46fb-b7d3-1a91e1795997" /></p>
-<p align="center"><img width="2560" height="1440" alt="Captura_02" src="https://github.com/user-attachments/assets/46f91b95-a38e-49f9-91c7-f5476248c698" /></p>
-<p align="center"><img width="287" height="600" alt="Captura_4" src="https://github.com/user-attachments/assets/e75663ea-ca2c-4ca2-a8ab-01e351123cf3" /></p>
+
+The screenshots included here are intended to show what all the panels look like<sup>(2)</sup>, but if you need a development environment that is as neutral as possible, you can use the keyboard shortcuts mentioned above to maximise the development area and leave only the development modules panel visible.
+
+<p align="center"><img width="2560" height="1440" alt="Captura_01" src="https://github.com/user-attachments/assets/50749332-8c56-4414-907a-eba1e1697893" /></p>
+<p align="center"><img width="2560" height="1440" alt="Captura_02" src="https://github.com/user-attachments/assets/75c1c1ce-58e2-484e-95a6-9978481ea15d" /></p>
 		
-The screenshots included here are intended to show what all the panels look like<sup>(3)</sup>, but if you need a development environment that is as neutral as possible, you can use the keyboard shortcuts mentioned above to maximise the development area and leave only the development modules panel visible.
-
-<p align="center"><img width="2560" height="1440" alt="Captura_04" src="https://github.com/user-attachments/assets/525c24a9-21cd-44a9-bb55-10fbc0b74c65" /></p>
-
 # 2) ___Light Metal___<br>
 
 'Light Metal' is a medium-gray theme that serves as an alternative to “darktable-icons-grey”, striking a balance between neutrality and visual comfort.<br>
@@ -89,21 +93,16 @@ While 'Dark Metal' is ideal for a novice user, “Light Metal” is geared towar
 'Light Metal.css', like “darktable-icons-grey.css,” modifies the base theme “darktable.css” to create the new look. This reduces maintenance, although it requires more precise declarations.<br>
 ## <b>LM Screenshots:</b> 
 
-
-<p align="center"><img width="2560" height="1440" alt="Captura 2026-11-15_2" src="https://github.com/user-attachments/assets/2d2fb980-442e-4fe4-aafb-3de80edaae0a" /></p>
-
-<p align="center"><img width="2560" height="1440" alt="Captura 2026-11-15_1 " src="https://github.com/user-attachments/assets/ada76749-dad6-4984-b7ed-43521433343b" /></p>
+<p align="center"><img width="2560" height="1440" alt="Captura_03" src="https://github.com/user-attachments/assets/0c595375-7ba8-4368-afe5-b04ce5b90650" /></p>
+<p align="center"><img width="2560" height="1440" alt="Captura_04" src="https://github.com/user-attachments/assets/f8245c29-adf6-41e8-9716-0256920b8b5d" /></p>
 
 ---
 
 ## <b>Release List:</b>
-The 'releases' are snapshots of a specific moment in the project. These can be useful if you want to revert to a previous version.<br>
+'Releases' are snapshots of a specific moment in the project. These can be useful if you want to revert to a previous version, or for previous versions of darktable.<br>
 [Here](https://github.com/IntelligentAward1538/darktable-CSS-themes/releases) are all the versions available so far.<br>
 
 ---
 >[!NOTE]<br>
-> <sup>(1)</sup> High-contrast themes can highlight visual flaws in the programme, which largely go unnoticed with plain, neutral themes<br>
-> <sup>(2)</sup> Some declarations have no effect in version 5.6.2, since this version does not yet include those CSS elements. They will only be enabled in later nightly builds <br>
-> <sup>(3)</sup> The screenshots may not include all the latest modifications<br>
-
-
+> 1) High-contrast themes can highlight visual flaws in the programme, which largely go unnoticed with plain, neutral themes<br>
+> 2) The screenshots may not include all the latest modifications<br>
