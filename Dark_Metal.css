@@ -1,10 +1,10 @@
-/*   =====================
-     **   Dark Metal    ** 
-     =====================  
+/*   ======================
+     **  Dark Metal 5.8  ** 
+     ======================  
 */
-/*  Custom theme for darktable v5.6.2 / V5.7.0+1175
+/*  Custom theme for darktable v5.8.0 / V5.7.0+2432
     @IntelligentAward1538
-    rev. 2026.11.22
+    rev. 2026.12.07
 */  
 
 /*  Rights:
@@ -59,15 +59,14 @@
 @define-color bauhaus_fg_insensitive alpha(@fg_color, 0.4);
 @define-color bauhaus_fg_hover #ffc966;
 @define-color bauhaus_fg_selected #ffff00;
-@define-color bauhaus_fill #78725c;
+@define-color bauhaus_fill alpha(#b6bbb0, .65); 
 @define-color bauhaus_indicator_border #2a343f;
 
 @define-color bg_color #222222; /* color predominante del fondo de aplicación*/
 
 @define-color blending_panel_bg #302c29;
 @define-color blending_panel_border #736a62;
-@define-color blending_section_bg #47413b;
-@define-color blending_slider #ffe5cc;
+@define-color blending_slider #e6e8e4;
 
 @define-color border_color @grey_05;
 
@@ -164,7 +163,7 @@
 @define-color log_fg_color #03ff1c;
 
 @define-color module_btn_on #807163;
-@define-color module_expanded_border #436a91;
+@define-color module_expanded_border #576675;
 @define-color module_headers @grey_20;
 
 @define-color new_button_hover_fg #feffd1;
@@ -357,8 +356,9 @@ separator {
 }
 
 #view-label,#view-dropdown {
-    font-size: 1.5em;
-    border-radius: .14em;
+    font-size: 1.4em;
+	border-radius: .4em .0 0 0;
+	border-bottom: none;
     color: @disabled_fg_color;
 }
 
@@ -369,11 +369,6 @@ separator {
 
 #view-label:hover, #view-dropdown .combo:hover {
     background-color: alpha(@button_hover_bg, 0.9);
-}
-
-#view-label {
-	border-radius: .4em .4em 0 0;
-	border-bottom: none;
 }
 
 /* barra central superior */
@@ -447,24 +442,12 @@ separator {
 dialog,
 dialog .sidebar row:selected,
 dialog .sidebar row:selected:hover label,
-#bauhaus-slider,#background-job-eventbox {
+#bauhaus-slider, #background-job-eventbox {
     background-color: @plugin_bg_color;
 }
 
-.dt_plugin_ui_main, #blending-box, #guides-module-combobox {
+.dt_plugin_ui_main, guides-module-combobox {
     padding: .28em .65em;
-}
-
-#blending-tabs+#blending-box {
-    margin-top: .14em;
-}
-
-.dt_plugin_ui #blending-box {
-	background-color: @blending_panel_bg;
-	border: 1px solid @blending_panel_border;
-	border-radius: 10px;
-	padding: 0 4px 0 2px;
-	margin: .03em 0 .03em 0;
 }
 
 .dt_plugin_ui_main widget+notebook {
@@ -586,39 +569,57 @@ dialog .sidebar row:selected:hover label,
 	color: shade(@plugin_label_color, 1.2);
 }
 
-.dt_section_label:not(#blending-box),
-#blending-box .dt_section_label label,#blending-box .dt_section_label .dt_bauhaus {
+.dt_section_label:not(#blending-box) {
 	padding: .14em 0;
 	color: @section_label;
 	font-weight: 500;
 }
 
+/* sección colapsable */
 #collapse-block {
 	margin: .21em 0;
 }
 
-#collapsible {
-	border: 0.07em solid shade(@collapsible_bg_color, 1.05);
-	border-top: none;
-	padding: .28em;
-}
-
-#collapsible,#collapsible #bauhaus-slider {
-	background-color: shade(@collapsible_bg_color, 1.04);
-}
-
-.dt_section_expander {
-	padding: .07em 0 .07em 1.7em;
-}
-
-.dt_section_expander,.dt_section_expander label {
-	background-color: @collapsible_bg_color;
+.dt_section_expander,
+ #collapse-block .dt_section_expander label {
+	background: transparent;
 	border: none;
-	margin-top: .14em;
+	box-shadow: none;
 }
 
-.dt_section_expander label {
-	padding: .07em 0;
+ #collapse-block .dt_section_expander {
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: left;
+	background-image: url("../pixmaps/thematic_images/header.png");
+	border-radius: .3em .3em 0 0;
+	border: 1px solid @grey_45;
+	border-bottom: none;
+	border-radius: .3em;
+	margin: 0;
+	padding: .07em .2em;
+	opacity: .75;
+}
+
+/* seccion colapsable expandida */
+#collapse-block.dt_module_expanded .dt_section_expander {
+	border-radius:  .3em .3em 0 0 ;	
+	opacity: 1;
+}
+
+/* check-bottom exportación multiple */
+.dt_plugin_ui_main #collapse-block treeview *:checked {
+	background-color: @field_selected_bg;
+}
+
+.dt_plugin_ui_main #collapse-block treeview check {
+    border: 1px solid @button_border;
+}
+
+.dt_plugin_ui_main #collapse-block treeview check:hover  {
+	color: @ui_hover;
+	border-color: @ui_hover;
+	box-shadow: 1px 1px 4px @ui_hover;
 }
 
 #main-histogram .button_box {
@@ -752,11 +753,6 @@ menuitem>arrow {
 	margin: .2em 0;
 }
 
-.dt_guides_toggle {
-  padding-left: 0.65em;
-  padding-right: 0.65em;
-}
-
 menuitem label,#view-dropdown button,#view-dropdown menuitem,#view-label {
 	padding: .07em .42em;
 	margin: 0;
@@ -795,150 +791,38 @@ combobox separator {
 	min-height: .07em;
 }
 
-#blending-tabs,#guides-line,#modules-tabs {
+#guides-line,#modules-tabs {
 	background-color: @field_active_bg;
 }
 
+/* solapas de grupos de módulos */
 #modules-tabs .toggle {
 	min-height: 2em;
+	border-top: 1px solid @grey_35;
+	border-bottom: 1px solid transparent;
 }
 
-/* cabecera sección de máscaras */
-.dt_plugin_ui #blending-tabs {
-	border-radius: 6px;
-	padding:.2em 0 0 0;
-	background: linear-gradient(@grey_25 10%, @grey_05 50%, @grey_20 90%);
+/* solapa de grupo seleccionado */
+#modules-tabs .toggle:checked {
+	background: linear-gradient(0deg, @grey_35 20%, @grey_25);
+	border-top-color: @grey_55;
+	border-bottom-color: @grey_65;
 }
 
-/* solapas cabecera de máscaras */
-.dt_plugin_ui #blending-tabs .dt_module_btn,#guides-line .toggle {
-	min-height: 1.3em;
-}
-
-.dt_plugin_ui #blending-tabs .dt_module_btn,#guides-line .dt_module_btn,#modules-tabs .dt_module_btn {
-	border-radius: 0;
+#modules-tabs .dt_module_btn {
 	min-width: 1.5em;
-	margin: 0;
+	margin: .1em;
+	margin-bottom: 0;
+	padding: .15em;
+	border-radius: 9px 9px 0 0 ;
 }
 
-.dt_plugin_ui #blending-tabs .dt_module_btn,#modules-tabs .dt_module_btn {
-	padding: .3em;
-	border-radius: 9px 9px 0 0;
-}
-
-#blending-box .dt_section_label {
-	border: 0;
-	border-radius: 6px 6px 0 0;
-	border-bottom: 1px solid @grey_50;
-	background: linear-gradient(shade(@blending_section_bg, 1.1), shade(@blending_section_bg, .6) 6%, @blending_section_bg 15%);
-	margin: 0 0 6px 0;
-}
-
-#blending-box .dt_section_label label,
-#blending-box .dt_section_label .dt_bauhaus {
-	color: @grey_90;
-	font-weight: 600;
-	background-color: transparent;
-	border: 0;
-	padding: 0 4px 0 8px;
-}
-
-#blending-box #bauhaus-slider {
-	padding: 0 0 0 8px;
-	background-color: transparent;
-	color: @blending_slider;
-}
-
-#blending-box #bauhaus-slider:hover {
-	color: @ui_hover;
-}
-
-.dt_plugin_ui #blending-box .dt_bauhaus {
-	padding: 0 0 0 8px;
-}
-
-.dt_plugin_ui #blending-box .dt_bauhaus:hover {
-	color: @bauhaus_fg;
-}
-
-.dt_plugin_ui #blending-box .dt_gslider_multivalue {
-	color: @grey_90;
-	border: 1px solid @grey_25;
-	border-radius: 4px;
-}
-
-.dt_plugin_ui #blending-box .dt_gslider_multivalue:hover {
-	color: @yellow_hover;
-	background: shade(@blending_panel_bg, .85);
-	border-color: transparent;
-}
-
-/* cuentagotas de la sección de máscaras */
-#blending-box .dt_module_btn:checked:not(:nth-child(2)) {
-	color: yellow;
-}
-
-/* iconos de la sección de máscaras */
-#blending-box .dt_module_btn:checked:nth-child(2) {
-	color: shade(@range_cursor_color, 1.1);
-}
-
-#blending-box tab {
-	background-color: transparent;
-	border: 1px solid @blending_section_bg;
-	margin: 0 1px 1px 0; /* Solución con el hover de los tabs de máscaras */
-}
-
-/* pestañas de la sección de máscaras */
-#blending-box notebook tab label {
-	border-radius: 6px 6px 0 0;
-	text-shadow: 1px 1px 2px black;
-	color: @grey_80;
-	border-bottom: 1px solid shade(@blending_section_bg, 1.3);
-}
-
-/* solapas de máscaras con cambios */
-#blending-box notebook tab label.changed {
-	border-color: shade(@blending_panel_border, 1.4);
-	background: linear-gradient(shade(@blending_panel_bg, 1.7) 30%, shade(@blending_panel_bg, 1.1) 90%)
-}
-
-#blending-box notebook tab:hover label.changed {
-	background: linear-gradient(shade(@blending_panel_bg, 2) 30%, shade(@blending_panel_bg, 1.4) 90%)
-}
-
-#blending-box tab:nth-child(3) label {
-	color : shade(red, .9);
-}
-
-#blending-box tab:nth-child(4) label {
-	color : shade(green, 1.6);
-}
-
-#blending-box tab:nth-child(5) label {
-	color : shade(blue, 1.3);
-}
-
-#blending-box tab:nth-child(7) label {
-	color : violet;
-}
-
-#blending-box tab:nth-child(8) label {
-	color : shade(cyan, .85);
-}
-
-#blending-box tab:hover {
-	background: none;
-	background-color: shade(@blending_section_bg, 1.3);     
-}
-
-#blending-box tab:checked {
-	border: 1px solid shade(@blending_section_bg, 1.6);
-	background-color: shade(@blending_section_bg, 1.1);
-}
-
-#blending-box tab:checked label {
-	border-bottom: 1px solid white;
+/* interruptor de lineas-guia */
+.dt_guides_toggle {
+	margin: 2px;
+	padding: 2px 10px;
+	background: @grey_25;
+	border-radius: 0 0 8px 8px;
 }
 
 /* pestañas generales */
@@ -1485,24 +1369,26 @@ progressbar progress {
 	margin: .14em;
 }
 
-/* interruptor de módulo en histórico*/
-.dt_history_switch:disabled {
-	color: @plugin_label_color;
-	font-size: .8em;
-	margin-left: .42em;
+/* reposiciona de iconos de encendido de módulo */
+.dt_history_power_mark.dt_module_btn {
+	font-size: 10px;
+  	margin-left: -18px;
+	padding: 0 4px 0 0;
 }
 
 #history-number {
 	padding: 0 .35em 0 0;
 }
 
-/* interruptor de módulo deactivado en histórico */
-.dt_history_switch_off:disabled {
-	color: shade(red, 0.85);
+/* texto e interruptor de módulo desactivado en histórico */
+.dt_history_switch_off, 
+.dt_history_mark_off.dt_module_btn  {
+	color: crimson;
 }
-/* texto de módulo desactivado en histórico */
-.dt_history_switch_off {
-	color: red;
+
+/* interruptor de módulo siempre activo en histórico */
+.dt_history_mark_always_on.dt_module_btn {
+	color: alpha(mediumseagreen, .6);
 }
 
 /* pila del historial al pasar */
@@ -1791,10 +1677,6 @@ treeview#delete-dialog,treeview#delete-dialog:selected {
 		background-color: shade(@thumbnail_bg_color,0.75);
 }
 
-.dt_thumbtable#thumbtable-filmstrip #thumb-main:selected.dt_thumbnail_rating_6 #thumb-back {
-	background-color: @grey_70;
-}
-
 /* sello fotos rechazada en tira de pelicula y vista ampliada */
 .dt_act_on_hover #thumb-main.dt_thumbnail_rating_6 #thumb-back, 
 .dt_act_on_selection #thumb-main.dt_thumbnail_rating_6 #thumb-back, 
@@ -1809,7 +1691,6 @@ treeview#delete-dialog,treeview#delete-dialog:selected {
 .dt_thumbtable#thumbtable-filmstrip #thumb-main:selected.dt_thumbnail_rating_6 #thumb-back {
 	background-color: @grey_70;
 }
-
 
 .dt_group_left #thumb-back,#thumb-main.dt_group_left:selected #thumb-back {
 	border-left: .07em solid @thumbnail_group_border;
@@ -1902,7 +1783,7 @@ treeview#delete-dialog,treeview#delete-dialog:selected {
 .dt_overlays_always_extended #thumb-main #thumb-ext,
 .dt_overlays_mixed  #thumb-main #thumb-ext {
 	color: @grey_85;
-	text-shadow: 2px 2px 2px black, 0 0 .2em darkslategrey;
+	text-shadow: 2px 2px 2px black, 0px  0px 2px @grey_05;
 }
 
 .dt_thumb_btn,
@@ -1925,7 +1806,7 @@ treeview#delete-dialog,treeview#delete-dialog:selected {
 .dt_overlays_hover_extended #thumb-main:hover #thumb-group-audio,
 .dt_overlays_hover_extended #thumb-main:hover #thumb-altered,
 .dt_overlays_hover_extended #thumb-main:hover #thumb-tags,
-.dt_overlays_hover_extended #thumb-main:hover #thumb-colorlabels,
+.dt_overlays_hover_extended #thumb-main:hover #thumb-bottom-label,
 .dt_overlays_hover_block #thumb-image:hover #thumb-group-audio,
 .dt_overlays_hover_block #thumb-image:hover #thumb-altered,
 .dt_overlays_hover_block #thumb-image:hover #thumb-tags,
@@ -2035,8 +1916,8 @@ treeview#delete-dialog,treeview#delete-dialog:selected {
 .dt_overlays_mixed #thumb-main #thumb-star:active,
 .dt_overlays_hover_block #thumb-main #thumb-image:hover #thumb-star:active
 {
-  color: @grey_50;
-  background-color: gold;
+	color: @grey_50;
+	background-color: gold;
 }
 
 /* efecto al pasar por las estrellas */
@@ -2073,6 +1954,20 @@ treeview#delete-dialog,treeview#delete-dialog:selected {
 	opacity: .4;
 }
 
+/* oculta iconos que siguen al texto ampliado */
+.dt_overlays_hover_extended #thumb-main #thumb-bottom-label,
+.dt_overlays_mixed  #thumb-main #thumb-bottom-label,
+.dt_overlays_hover_block #thumb-main #thumb-bottom-label {
+	opacity: 0;
+}
+
+/* hace visible texto e iconos solo cuando se pasa el ratón */
+.dt_overlays_hover_extended #thumb-main:hover #thumb-bottom-label,
+.dt_overlays_mixed  #thumb-main:hover #thumb-bottom-label,
+.dt_overlays_hover_block #thumb-main:hover #thumb-bottom-label {
+	opacity: 1;
+}
+
 /* icono localcopy */
 .dt_overlays_none #thumb-main #thumb-localcopy {
 	border: transparent;
@@ -2088,6 +1983,7 @@ treeview#delete-dialog,treeview#delete-dialog:selected {
   border-top : 0.07em solid cyan;
   border-right : 0.07em solid cyan;
   color: darkcyan;
+  opacity: 1;
 }
 
 .dt_group_right #thumb-localcopy {
@@ -2477,8 +2373,8 @@ left>:not(scrolledwindow) {
 .dt_plugin_ui_main .text-button:disabled:not(checkbutton):not(.dt_history_items) {
 	background: linear-gradient(0deg, shade(@button_bg, .5) 0%, shade(@button_bg, .3) 50%, shade(@button_bg, .5) 100%);
 	border-color: @grey_25;
-    border-top-color: @grey_40;
-    border-bottom-color: @grey_15;
+	border-top-color: @grey_40;
+	border-bottom-color: @grey_15;
 }
 
 /* efecto metalizado en botones habilitados */
@@ -2496,19 +2392,33 @@ left>:not(scrolledwindow) {
 }
 
 /* botones de rotación e icono del explorador de archivos en módulo de exportación */
-.dt_plugin_ui_main .dt_module_btn#non-flat {
+.dt_plugin_ui_main .dt_module_btn#non-flat:not(:disabled) {
 	background: linear-gradient(90deg, shade(@button_bg, .7) 0%, @button_bg 20%, shade(@button_bg, .9) 80%, shade(@button_bg, .6) 100%);
     border-radius: .2em;
-	border-top-color: @grey_50;
-    border-bottom-color: @grey_05;
+	border-color: @grey_40;
+    border-top-color: @grey_70;
+    border-bottom-color: @grey_10;
     margin: .0em;
+}
+
+/* botones de rotación deshabilitados */
+.dt_plugin_ui_main .dt_module_btn#non-flat:disabled {
+	background: linear-gradient(90deg, shade(@button_bg, .5) 0%, shade(@button_bg, .7) 20%, shade(@button_bg, .5) 80%, shade(@button_bg, .3) 100%);
+	border-color: @grey_25;
+	border-top-color: @grey_40;
+	border-bottom-color: @grey_15;
 }
 
 .dt_plugin_ui_main .text-button:not(:disabled):not(checkbutton):not(.dt_history_items):hover {
 	background: alpha(@button_hover_bg, 0.5);
-	border-color: transparent;
 	border-top-color: @grey_90;
 	color: @new_button_hover_fg;
+}
+
+.dt_plugin_ui_main .dt_module_btn#non-flat:hover {
+	background: alpha(@button_hover_bg, 0.5);
+	border-top-color: @grey_90;
+	color: @ui_hover;
 }
 
 #plugins_vbox_left>box:not(#basics-box-labels),
@@ -2516,23 +2426,29 @@ left>:not(scrolledwindow) {
 	margin: 2px 0;
 }
 
-#plugins_vbox_left #module-header,
-#plugins_vbox_right #module-header,
-#left>box:nth-child(3) #module-header,
-#right>box:nth-child(3) #module-header {
+#left #plugins_vbox_left #module-header,
+#left .dt_lib_script_manager #module-header,
+#right #plugins_vbox_left #module-header,
+#right .dt_lib_ioporder #module-header {
 	border: 1px solid @grey_40;
 	border-bottom: 1px solid @grey_30;
-	border-top-left-radius: 12px;
-	border-top-right-radius: 12px;
 	background-color: @module_headers;
-	padding: 6px 8px;
+	padding: 3px 8px;
+}
+
+#left #module-header {
+	border-radius: 0 12px 0 0;
+}
+
+#right #module-header {
+	border-radius: 12px 0 0 0;
 }
 
 #basics-header-box {
 	border: 1px solid @grey_40;
 	border-top-color: @grey_50;
 	border-bottom: none;
-	border-radius: 12px 12px 0 0;
+	border-radius: 12px 0 0 0;
 }
 
 #basics-module-hbox {
@@ -2554,10 +2470,22 @@ left>:not(scrolledwindow) {
 	margin: 3px 1px 3px 0;
 }
 
-/* oculta separadores en módulo Lua */
+/* oculta separadores en módulo LUA */
 #left stack>box>.dt_section_label {
 	border: none;
 	background-color: transparent;
+}
+
+/* oculta lineas en listado vacio LUA */
+.dt_lib_script_manager .dt_plugin_ui_main box>button:not(.text-button):disabled {
+	border: transparent;
+	background-color: transparent;
+}
+
+/* LUA script on */
+.dt_lib_script_manager #pb_on {
+	background-color: darkgreen;
+	border-color: green;
 }
 
 /* etiquetas dentro de LUA y generales */
@@ -2572,6 +2500,11 @@ left>:not(scrolledwindow) {
 	padding: 0;
 }
 
+/* Mueve el texto interior hacia la derecha */
+#bauhaus-combobox {
+	padding-left: .3em;
+}
+
 /* desplegables de módulos generales */
 #right #bauhaus-combobox,
 #left #bauhaus-combobox {
@@ -2584,6 +2517,7 @@ left>:not(scrolledwindow) {
 	border-bottom-color: @grey_25;
 	background: linear-gradient(shade(@sg, .45) 70%, shade(@sg, .35) 98%);
 }
+
 
 #right #bauhaus-combobox:not(:disabled),
 #left #bauhaus-combobox:not(:disabled) {
@@ -2707,20 +2641,6 @@ left>:not(scrolledwindow) {
 	color: @ui_hover;
 }
 
-#plugins_vbox_left #collapse-block:not(.dt_module_expanded) .dt_section_expander,
-/* cabeceras de secciones expandibles dentro de módulos de revelado */
-#iop-expander #collapse-block:not(.dt_module_expanded) .dt_section_expander {
-	background-color: @grey_15;
-	border: 1px solid @entry_border;
-	border-radius: .2em;
-	padding: .07em .2em;
-}
-
-#plugins_vbox_left .dt_plugin_ui_main #collapse-block .dt_section_expander .dt_section_label,
-#iop-expander .dt_plugin_ui_main #collapse-block .dt_section_expander .dt_section_label {
-	background-color: @grey_10;
-}
-
 entry,entry selection,combobox,button,menu {
 	border-radius: 7px;
 	border: 1px solid @entry_border;
@@ -2768,6 +2688,1181 @@ text:focus,
 	background-color: transparent;
 }
 
+/* ======= inicio  máscaras según darktable 5.8 =================*/
+@define-color mask_list_bg       shade(@bg_color, 1.05);
+@define-color mask_rest          @mask_list_bg;
+@define-color mask_group_rest    shade(@mask_list_bg, 1.2);
+@define-color mask_selected_element_group shade(@plugin_bg_color, 1.15);
+@define-color mask_selected_top  shade(@mask_list_bg, 1.4);
+@define-color mask_selected      @mask_selected_top;
+@define-color mask_hover_top     shade(@plugin_bg_color, 1.5);
+@define-color mask_hover         @mask_hover_top;
+@define-color mask_lead_fg          @fg_color;
+@define-color mask_badge           @colorlabel_yellow;
+@define-color mask_badge_no_effect @colorlabel_red;
+@define-color mask_badge_outline   alpha(@grey_00, 0.6);
+@define-color mask_text_rest     @fg_color;
+@define-color mask_text_member   shade(@fg_color, 0.88);
+@define-color mask_text_selected_element_group @fg_color;
+@define-color mask_text_selected shade(@fg_color, 1.2);
+@define-color mask_text_held     @fg_color;
+@define-color mask_selected_frame @fg_color;
+@define-color mask_text_hover    @fg_color;
+@define-color mask_text_control       @bauhaus_fg;
+@define-color mask_text_control_hover @bauhaus_fg_hover;
+@define-color mask_selection_text               @fg_color;
+@define-color mask_selection_text_control       @mask_text_control;
+@define-color mask_selection_text_control_hover @mask_text_control_hover;
+
+#masks-docked-panel.dt_masks_floating {
+	background-color: @bg_color;
+}
+
+#masks-docked-panel > #iop-expander > box {
+	background-color: @plugin_bg_color;
+}
+
+#masks-docked-panel #bauhaus-slider {
+	background-color: transparent;
+}
+
+#masks-docked-panel #blending-tabs {
+	background-color: transparent;
+}
+
+#masks-docked-panel #iop-expander #module-header {
+	padding: 0;
+	margin: 0;
+}
+
+#masks-docked-panel #module-header #button-canvas {
+	margin: 5px;
+}
+
+#masks-panel-handle {
+	min-width: 8px;
+	background-color: @border_color;
+}
+
+#masks-panel-handle:hover {
+	background-color: @bg_color;
+}
+
+#masks-panel-handle.dt_masks_handle_hidden {
+	min-width: 2px;
+}
+
+#masks-docked-panel #blending-box {
+	padding-left: 2px;
+	padding-right: 2px;
+}
+
+#masks-docked-panel #blending-tabs.dt_section_label {
+	padding: 0.2em 2px;
+	min-height: 2em;
+	margin: 0;
+	border-bottom: none;
+}
+
+#masks-docked-panel.dt_masks_left #blending-tabs.dt_section_label {
+	padding-right: 10px;
+}
+
+#masks-docked-panel.dt_masks_right #blending-tabs.dt_section_label {
+	padding-left: 10px;
+}
+
+#masks-docked-panel.dt_masks_left.dt_masks_handle_hidden #blending-tabs.dt_section_label {
+	padding-right: 4px;
+}
+
+#masks-docked-panel.dt_masks_right.dt_masks_handle_hidden #blending-tabs.dt_section_label {
+	padding-left: 4px;
+}
+
+#masks-sliver {
+	background-color: alpha(@fg_color, 0.15);
+}
+
+#masks-sliver:hover {
+	background-color: alpha(@fg_color, 0.40);
+}
+
+#masks-halo {
+	background-color: transparent;
+	min-width: 26px;
+	min-height: 10px;
+	outline-color: alpha(@bg_color, 0.85);
+	outline-width: 1px;
+}
+
+#masks-halo.dt_masks_left {
+	background-image: linear-gradient(to right, alpha(@fg_color, 0.30), alpha(@fg_color, 0.00));
+}
+
+#masks-halo.dt_masks_right {
+	background-image: linear-gradient(to left, alpha(@fg_color, 0.30), alpha(@fg_color, 0.00));
+}
+
+#masks-halo.dt_masks_left:hover {
+	background-image: linear-gradient(to right,alpha(@fg_color, 0.45),alpha(@fg_color, 0.00));
+}
+
+#masks-halo.dt_masks_right:hover {
+	background-image: linear-gradient(to left,alpha(@fg_color, 0.45),alpha(@fg_color, 0.00));
+}
+
+.dt_masks_empty {
+	opacity: 0.45;
+}
+
+.dt_masks_empty:hover {
+	opacity: 0.75;
+}
+
+button.dt_masks_panel_toggle {
+	background-color: transparent;
+	background-image: none;
+	border: 1px solid transparent;
+}
+
+button.dt_masks_panel_toggle:checked {
+	background-color: @selected_bg_color;
+	background-image: none;
+	border: 1px solid @border_color;
+}
+
+#masks-host-content {
+	padding: 0;
+}
+
+.dt_module_expanded #module-header.dt_masks_host_header {
+	border-bottom: none;
+}
+
+.dt_masks_host_controls .dt_module_btn, .dt_masks_host_controls button {
+	border-radius: 0;
+	min-width: 1.35em;
+	min-height: 1.35em;
+	margin: 0;
+}
+
+#blending-tabs.dt_section_label.dt_masks_embedded {
+	padding: 0.3em 0.5em 0.6em 0.5em;
+	margin: 0;
+	border: none;
+	background-color: @plugin_bg_color;
+}
+
+#iop-expander #blending-tabs.dt_section_label.dt_masks_embedded {
+	border-top: 0.05em solid @section_label;
+	padding-bottom: 0.4em;
+	padding-top: 0.4em;
+}
+
+#masks-host-content #blending-tabs.dt_section_label.dt_masks_embedded {
+	  padding: 0.2em;
+}
+
+.dt_plugin_ui #blending-tabs.dt_masks_embedded .dt_module_btn {
+	min-width: 1.15em;
+	min-height: 1.15em;
+	margin: 0.07em;
+	padding: 1px;
+}
+
+#masks-collapse {
+	margin: 0;
+	padding: 0.15em;
+	background-color: alpha(@fg_color, 0.12);
+	min-width: 1.35em;
+	min-height: 1.35em;
+}
+
+#masks-collapse.dt_masks_left {
+	margin-right: 0.35em;
+	margin-left: 0;
+}
+
+#masks-collapse.dt_masks_right {
+	margin-left: 0.35em;
+	margin-right: 0;
+}
+
+#masks-collapse:hover {
+	background-color: alpha(@fg_color, 0.22);
+}
+
+#blending-tabs.dt_masks_embedded #masks-collapse {
+	background-color: transparent;
+	min-width: 1.15em;
+	min-height: 1.15em;
+	margin: 0.07em;
+	padding: 1px;
+}
+
+#blending-tabs.dt_masks_embedded #masks-collapse:hover {
+	background-color: alpha(@fg_color, 0.18);
+}
+
+#blending-tabs #masks-collapse.dt_masks_placeholder {
+	min-width: 0;
+	margin-left: 0;
+	margin-right: 0;
+	padding: 0;
+	border: none;
+}
+
+button.dt_masks_enable_toggle {
+	background-color: transparent;
+	border: none;
+	color: @button_fg;
+}
+
+button.dt_masks_enable_toggle:checked {
+	color: @field_active_fg;
+}
+
+button.dt_masks_enable_toggle:hover {
+	background-color: alpha(@fg_color, 0.4);
+	color: shade(@fg_color, 1.15);
+}
+
+button.dt_masks_enable_toggle:checked:hover {
+	color: @field_active_fg;
+}
+
+.dt_masks_button_gap {
+	min-width: 4px;
+}
+
+#masks-docked-panel #blending-tabs .dt_masks_header_controls,
+#masks-host-content #blending-tabs .dt_masks_header_controls {
+	margin-right: 5px;
+}
+
+#masks-docked-panel #blending-box.dt_masks_blend_box .dt_bauhaus {
+	margin-left: 0.3em;
+}
+
+#masks-docked-panel #blending-box.dt_masks_blend_box .dt_bauhaus.dt_masks_blend_opacity_slider {
+	margin-right: 0.3em;
+}
+
+.dt_masks_blend_order {
+	margin-right: 0.15em;
+}
+
+#masks-docked-panel .dt_masks_blend_order {
+	margin-right: 0.55em;
+}
+
+#masks-list-area {
+	background-color: @mask_list_bg;
+	border-radius: 0;
+	padding: 0 4px;
+}
+
+#masks-list-box {
+	background-color: transparent;
+}
+
+.dt_masks_toolbar_add {
+	margin-right: 0px;
+	margin-bottom: 3px;
+}
+
+.dt_masks_channel_add,
+.dt_masks_channel_add:disabled,
+.dt_masks_channel_add:focus,
+.dt_masks_channel_add:hover,
+.dt_masks_channel_add:active {
+	min-width: 1.15em;
+	min-height: 1.15em;
+	margin: 0.07em;
+	padding: 0;
+	border: 1px solid transparent;
+	outline-style: none;
+	outline-width: 0;
+	background-color: transparent;
+	box-shadow: none;
+}
+
+.dt_masks_channel_add label {
+	margin: 0;
+	min-height: 0;
+}
+
+.dt_masks_channel_add.dt_masks_channel_active,
+.dt_masks_channel_add.dt_masks_channel_active:disabled,
+.dt_masks_channel_add.dt_masks_channel_active:focus,
+.dt_masks_channel_add.dt_masks_channel_active:hover,
+.dt_masks_channel_add.dt_masks_channel_active:active {
+	border: 1px solid shade(@button_border, 1.6);
+	background-color: alpha(@field_active_bg, 0.4);
+}
+
+.dt_masks_op_combo {
+	border: 1px solid shade(@plugin_bg_color, 1.13);
+}
+
+.dt_masks_row, .dt_masks_group_header {
+	margin-top: 0;
+}
+
+.dt_masks_row {
+	background-origin: border-box;
+}
+
+.dt_masks_row.dt_masks_pending {
+	border: 2px dashed alpha(@fg_color, 0.32);
+}
+
+#masks-split > separator  {
+	min-height: 6px;
+	background-color: alpha(@fg_color, 0.12);
+}
+
+#masks-split > separator:hover {
+	background-color: alpha(@fg_color, 0.3);
+}
+
+.dt_masks_more_line {
+	padding: 3px 0 3px 8px;
+}
+
+.dt_masks_more_ruler button.dt_masks_icon {
+	min-width: 0;
+	margin-left: 0;
+	margin-right: 0;
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.dt_masks_more_label {
+	opacity: 0.6;
+}
+
+.dt_masks_more:hover .dt_masks_more_label {
+	opacity: 1;
+}
+
+.dt_masks_header {
+	border: 1px solid transparent;
+	padding: 2px 0 2px 2px;
+	background-origin: border-box;
+	outline-color: @mask_group_rest;
+}
+
+.dt_masks_header.dt_masks_linked {
+	border-style: dashed;
+	border-color: alpha(@fg_color, 0.5);
+}
+
+.dt_masks_row_header {
+	background-color: @mask_rest;
+}
+
+.dt_masks_group_header {
+	background-color: @mask_group_rest;
+}
+
+.dt_masks_group_header.dt_masks_root {
+	margin-top: 0;
+}
+
+.dt_masks_header.dt_masks_selected_element_group {
+	background-color: @mask_selected_element_group;
+}
+
+.dt_masks_header.dt_masks_selected, .dt_masks_header.dt_masks_picked {
+	background-color: transparent;
+	background-image: linear-gradient(to bottom, @mask_selected_top, @mask_selected);
+}
+
+.dt_masks_header.dt_masks_soloed, .dt_masks_row.dt_masks_soloed {
+	background-color: alpha(@fg_color, 0.15);
+}
+
+.dt_masks_row_header.dt_masks_hovered, .dt_masks_group_header.dt_masks_hovered {
+	box-shadow: inset -3px 0 @mask_selected_frame;
+}
+
+.dt_masks_group_header.dt_masks_drop_target {
+	background-color: transparent;
+	background-image: linear-gradient(to bottom, @mask_hover_top, @mask_hover);
+}
+
+.dt_masks_row_name {
+	padding-left: 4px;
+}
+
+.dt_masks_list .dt_masks_row_name, .dt_masks_list .dt_masks_row_name label {
+	color: @mask_text_rest;
+}
+
+.dt_masks_list .dt_masks_row_header .dt_masks_row_name,
+.dt_masks_list .dt_masks_row_header .dt_masks_row_name label {
+	color: @mask_text_member;
+	font-size: 11px;
+	padding-left: 6px;
+}
+
+.dt_masks_list .dt_masks_header.dt_masks_selected_element_group .dt_masks_row_name,
+.dt_masks_list .dt_masks_header.dt_masks_selected_element_group .dt_masks_row_name label {
+	color: @mask_text_selected_element_group;
+}
+
+.dt_masks_list .dt_masks_header.dt_masks_selected .dt_masks_row_name,
+.dt_masks_list .dt_masks_header.dt_masks_selected .dt_masks_row_name label,
+.dt_masks_list .dt_masks_header.dt_masks_picked .dt_masks_row_name,
+.dt_masks_list .dt_masks_header.dt_masks_picked .dt_masks_row_name label
+{
+	color: @mask_text_selected;
+}
+
+.dt_masks_list .dt_masks_header.dt_masks_selected_held .dt_masks_row_name,
+.dt_masks_list .dt_masks_header.dt_masks_selected_held .dt_masks_row_name label
+{
+	color: @mask_text_held;
+}
+
+.dt_masks_list .dt_masks_header.dt_masks_hovered .dt_masks_row_name,
+.dt_masks_list .dt_masks_header.dt_masks_hovered .dt_masks_row_name label
+{
+	color: @mask_text_hover;
+}
+
+.dt_masks_rename_entry {
+	padding: 0;
+	border: none;
+	min-height: 0;
+}
+
+.dt_masks_group_block.dt_masks_drop_target {
+	background-color: alpha(@fg_color, 0.20);
+}
+
+.dt_masks_frame {
+	background: none;
+	border: 1px solid @mask_selected_frame;
+	margin: 1px;
+	box-shadow: none;
+}
+
+.dt_masks_list .dt_masks_drop_above {
+	box-shadow: inset 0 2px @fg_color;
+}
+
+.dt_masks_list .dt_masks_drop_below {
+	box-shadow: inset 0 -2px @fg_color;
+}
+
+.dt_masks_group_members {
+	border-left: 2px solid transparent;
+	border-top-left-radius: 8px;
+	margin-left: 0;
+	padding-left: 8px;
+	padding-bottom: 0;
+}
+
+.dt_masks_note label {
+	font-family: "Roboto", "Segoe UI", "SF Pro Text", "Ubuntu", "IPAPGothic", "Cantarell","Arial Unicode MS", sans-serif;
+	font-weight: 300;
+	color: @mask_text_rest;
+	font-size: 0.9em;
+	font-style: italic;
+	padding: 3px 6px 3px 0;
+}
+
+.dt_masks_note_dots button {
+	min-height: 12px;
+	min-width: 12px;
+	margin: 0 1px 2px 1px;
+	padding: 0;
+}
+
+.dt_masks_note_dots button:first-child {
+	margin-right: 6px;
+}
+
+.dt_masks_note_dots button:last-child {
+	margin-left: 6px;
+}
+
+.dt_masks_opacity_box {
+	margin-bottom: 0.14em;
+}
+
+.dt_masks_boost_box {
+	margin-top: 0.14em;
+}
+
+.dt_masks_list .dt_bauhaus {
+	color: @mask_text_control;
+}
+
+.dt_masks_list .dt_bauhaus:hover {
+	color: @mask_text_control_hover;
+}
+
+.dt_masks_list .dt_bauhaus:disabled {
+	color: @disabled_fg_color;
+}
+
+.dt_masks_list .dt_masks_boost_box .dt_bauhaus,
+.dt_masks_list .dt_masks_opacity_box .dt_bauhaus {
+	margin-right: 17px;
+}
+
+#bauhaus-slider.dt_masks_boost_slider,
+#bauhaus-slider.dt_masks_controls_slider {
+	background-color: transparent;
+}
+
+.dt_masks_range_slider {
+	min-height: 1.7em;
+	padding: 0;
+}
+
+.dt_masks_range_slider gslider-bar {
+	min-height: 1.2em;
+}
+
+button.dt_masks_bypass {
+	min-width: 18px;
+	min-height: 18px;
+	padding: 0;
+	margin: 0;
+	background-color: transparent;
+	border: none;
+	color: @button_fg;
+}
+
+button.dt_masks_bypass:disabled {
+	opacity: 0.4;
+}
+
+button.dt_masks_bypass:checked {
+	color: @field_active_fg;
+}
+
+.dt_masks_picker_slot {
+	min-width: 18px;
+}
+
+.dt_masks_drawer {
+	padding: 0;
+}
+
+.dt_masks_lead {
+	background-color: transparent;
+	color: @mask_lead_fg;
+	padding: 2px;
+	margin: 0;
+	min-width: 0;
+	min-height: 0;
+	border: none;
+}
+
+.dt_masks_lead.dt_masks_channel {
+	  font-size: 100%;
+	padding: 0;
+}
+
+.dt_masks_lead.dt_masks_channel label {
+	color: inherit;
+}
+
+button.dt_masks_expander,
+button.dt_masks_link,
+button.dt_masks_operator,
+button.dt_masks_eye,
+button.dt_masks_picker,
+button.dt_masks_options,
+button.dt_masks_invert {
+	background-color: transparent;
+	color: @button_fg;
+}
+
+button.dt_masks_picker:checked,
+button.dt_masks_options:checked,
+button.dt_masks_eye.dt_masks_soloed,
+button.dt_masks_eye.dt_masks_disabled,
+button.dt_masks_invert.dt_masks_inverted {
+	background-color: alpha(@fg_color, 0.12);
+	color: @field_active_fg;
+}
+
+button.dt_masks_expander:hover,
+button.dt_masks_link:hover,
+button.dt_masks_operator:hover,
+button.dt_masks_eye:hover,
+button.dt_masks_picker:hover,
+button.dt_masks_options:hover,
+button.dt_masks_invert:hover {
+	background-color: alpha(@fg_color, 0.24);
+	color: shade(@fg_color, 1.15);
+}
+
+button.dt_masks_picker:checked:hover,
+button.dt_masks_options:checked:hover,
+button.dt_masks_eye.dt_masks_soloed:hover,
+button.dt_masks_eye.dt_masks_disabled:hover,
+button.dt_masks_invert.dt_masks_inverted:hover {
+	color: @field_active_fg;
+}
+
+button.dt_masks_expander:not(:checked):not(:disabled)  {
+	background-color: alpha(@fg_color, 0.12);
+}
+
+button.dt_masks_expander:not(:checked):not(:disabled):hover {
+	background-color: alpha(@fg_color, 0.24);
+}
+
+button.dt_masks_expander:disabled {
+	background-color: transparent;
+	color: alpha(@fg_color, 0.4);
+}
+
+.dt_masks_drawer #button-canvas,
+button.dt_masks_icon #button-canvas {
+	margin: 12px;
+}
+
+button.dt_masks_icon {
+	min-width: 1.15em;
+	min-height: 1.15em;
+	margin: 0.07em;
+}
+
+button.dt_masks_blank,
+button.dt_masks_blank:hover,
+button.dt_masks_blank:active
+{
+	background-color: transparent;
+	border-color: transparent;
+}
+
+button.dt_masks_icon #button-canvas {
+	margin: 12px 0;
+}
+
+button.dt_masks_channel_picker {
+	min-width: 1.15em;
+	min-height: 1.15em;
+	margin: 0.07em;
+	padding: 1px;
+}
+
+.dt_masks_slider_icon {
+	color: @button_fg;
+	margin: 0 2px 0 0;
+}
+
+.dt_masks_param_swatch {
+	min-width: 2.2em;
+	min-height: 0.3em;
+	margin: 0.05em 0.15em;
+	border: 1px solid alpha(@button_fg, 0.3);
+	border-radius: 3px;
+}
+
+.dt_masks_param_swatch_lower {
+	margin-top: 0.12em;
+}
+
+.dt_masks_row_overlay, .dt_masks_row_overlay box {
+	background-color: transparent;
+	background-image: none;
+}
+
+.dt_masks_row_overlay label {
+  text-shadow: -1px -1px 0 @bg_color, 1px -1px 0 @bg_color,
+               -1px 1px 0 @bg_color, 1px 1px 0 @bg_color,
+               0 0 3px @bg_color;
+}
+
+.dt_masks_badge {
+	background-color: transparent;
+	color: @mask_badge;
+	outline-color: @mask_badge_outline;
+	padding: 0;
+}
+
+.dt_masks_list .dt_masks_badge {
+	padding: 1px;
+}
+
+.dt_masks_badge.dt_masks_no_effect {
+	color: @mask_badge_no_effect;
+}
+
+#masks-selection-area, #masks-multi-area {
+	padding: 4px;
+}
+
+.dt_masks_selection_row {
+	padding: 0 2px 0 6px;
+}
+
+#masks-selection-area .dt_section_label.dt_masks_selection_caption,
+#masks-multi-area .dt_section_label.dt_masks_selection_caption
+{
+	padding: 0.07em 2px 0.07em 6px;
+	margin: 0;
+}
+
+#masks-selection-area .dt_masks_peek {
+	  background-color: @mask_hover;
+	padding: 0 4px;
+}
+
+#masks-selection-area .dt_masks_peek label {
+	font-style: italic;
+	color: @mask_text_hover;
+}
+
+button.dt_masks_selection_action {
+	background-color: transparent;
+	border: none;
+	color: @button_fg;
+}
+
+.dt_masks_multi_actions {
+	padding: 4px 0;
+}
+
+button.dt_masks_multi_action {
+	padding: 4px 6px;
+	margin-bottom: 4px;
+}
+
+button.dt_masks_selection_action:disabled {
+	opacity: 0.4;
+}
+
+.dt_section_expander.dt_masks_section {
+	padding-left: 6px;
+}
+
+.dt_section_expander.dt_masks_selection_section {
+	padding-right: 2px;
+}
+
+#masks-selection-area .dt_masks_selection_section .dt_section_label
+{
+	background-color: transparent;
+	border-bottom: none;
+	margin: 0;
+	color: @mask_selection_text;
+}
+
+#masks-selection-area .dt_bauhaus {
+	color: @mask_selection_text_control;
+}
+
+#masks-selection-area .dt_bauhaus:hover {
+	color: @mask_selection_text_control_hover;
+}
+
+#masks-selection-area .dt_bauhaus:disabled {
+	color: @disabled_fg_color;
+}
+
+.dt_masks_controls_panel .dt_masks_boost_box,
+.dt_masks_controls_panel .dt_masks_opacity_box {
+	margin: 0;
+}
+
+.dt_masks_controls_plain {
+	padding: 4px 0 0 0;
+}
+
+button.dt_masks_consumer_row {
+	background-color: transparent;
+	border-color: transparent;
+}
+
+button.dt_masks_consumer_row:hover {
+	background-color: alpha(@fg_color, 0.24);
+}
+
+.dt_masks_link_glyph {
+	color: @button_fg;
+}
+
+button.dt_masks_consumer_row:hover .dt_masks_link_glyph {
+	color: shade(@fg_color, 1.15);
+}
+
+popover.dt_masks_precise_anchor {
+	opacity: 0;
+}
+
+#masks-focus-row {
+	padding: 0 0.8em 0.4em 0.8em;
+}
+
+#masks-docked-panel.dt_masks_left #masks-focus-row {
+	padding-right: 1.2em;
+}
+
+#masks-docked-panel.dt_masks_left #masks-focus-row {
+	padding-left: calc(1.2em - 8px);
+}
+
+#masks-docked-panel.dt_masks_right #masks-focus-row {
+	padding-left: 1.2em;
+}
+
+#masks-docked-panel.dt_masks_left.dt_masks_handle_hidden #masks-focus-row
+{
+	padding-right: calc(1.2em - 6px);
+}
+
+#masks-docked-panel.dt_masks_right.dt_masks_handle_hidden #masks-focus-row
+{
+	padding-left: calc(1.2em - 6px);
+}
+
+#masks-docked-panel .dt_masks_idle {
+	padding: 0.8em 1.2em;
+	opacity: 0.7;
+}
+
+#masks-host-content #masks-focus-row {
+	background-color: @plugin_bg_color;
+	padding: 0 0.6em 0.5em 0.8em;
+}
+
+.dt_masks_focus_icon {
+	color: @fg_color;
+	opacity: 0.7;
+}
+
+.dt_masks_focus_module {
+	font-weight: bold;
+	margin-left: 0.5em;
+}
+
+.dt_masks_focus_instance {
+	opacity: 0.7;
+	margin-left: 0.5em;
+}
+
+.dt_masks_presets_menu, .dt_masks_settings_menu {
+	margin: 0.4em 0.8em;
+}
+
+.dt_masks_settings_row {
+	margin: 0.1em 0.7em;
+}
+
+popover.menu button.dt_masks_preset_delete {
+	margin-right: 0;
+}
+
+.dt_masks_presets_menu button.dt_masks_preset_delete + modelbutton {
+	margin-left: 0;
+	padding-left: 0.4em;
+}
+
+.dt_masks_presets_menu modelbutton.dt_masks_preset_name {
+	margin-right: 0;
+}
+/* ======= fin  máscaras según darktable 5.8 =================*/
+
+/* deslizadores */
+.dt_plugin_ui_main #bauhaus-slider,
+#collapsible #bauhaus-slider,
+#blending-box #bauhaus-slider,
+#masks-selection-area .dt_bauhaus {
+	color: @blending_slider;
+}
+
+#collapsible #bauhaus-slider {
+	margin-left: 6px;
+}
+
+/* sección de máscaras en el modo panel separado */
+#blending-box {
+	background-color: @blending_panel_bg;
+	border: 1px solid @blending_panel_border;
+	border-radius: 8px;
+	padding: .15em .3em;
+	margin: .3em .15em 0 0;
+}
+
+/* sección de máscaras en columnas de módulos */
+.dt_plugin_ui #blending-box {
+	background-color: @blending_panel_bg;
+	border: 1px solid @blending_panel_border;
+	border-radius: 8px;
+	padding: 0 4px 0 2px;
+	margin: .03em 0 .03em 0;
+}
+
+/* cabecera sección de máscaras */
+#blending-tabs, .dt_plugin_ui #blending-tabs {
+	min-height: 1.3em;
+	border-radius: 6px;
+	border-color: @grey_40;
+	margin: .15em 0 .1em 0;
+	padding:.1em 0 .1em 0;
+	background: linear-gradient(@grey_25 10%, @grey_05 50%, @grey_20 90%);
+}
+
+/* cabecera de máscaras flotante */
+#masks-docked-panel #blending-tabs {
+	padding: 0;
+	margin: 0;
+}
+
+#masks-docked-panel #blending-tabs .dt_module_btn,
+.dt_plugin_ui #blending-tabs .dt_module_btn {
+	border-radius: 4px 4px 0 0;
+	border: none;
+	border-bottom: 2px solid transparent;
+	background-color: transparent;
+}
+
+#masks-docked-panel #blending-tabs .dt_masks_enable_toggle,
+.dt_plugin_ui #blending-tabs .dt_module_btn:not(:disabled) {
+	color: @grey_90;
+}
+
+.dt_plugin_ui #blending-tabs .dt_masks_icon {
+	min-width: 1.2em;
+	min-height: 1.2em;
+	padding: 0 .1em;
+}
+
+#masks-docked-panel #blending-tabs .dt_masks_icon {
+	min-width: 1.1em;
+	min-height: 1.1em;
+}
+
+#masks-docked-panel #blending-tabs .dt_masks_icon,
+.dt_plugin_ui #blending-tabs .dt_masks_icon {
+	font-size: 19px;
+}
+
+/* botón de módulo de máscara */
+.dt_masks_floating #module-header .dt_module_btn.dt_transparent_background:first-child,
+.dt_lib_masks_flexi_host #module-header .dt_module_btn.dt_transparent_background:first-child {
+	background-color: transparent;
+	color: @grey_90;
+	border: 0;
+	border-radius: 4px 4px 0 0;
+	border-bottom: 2px solid transparent;
+}
+
+/* boton de encendido de máscara como módulo */
+.dt_lib_masks_flexi_host #module-header .dt_module_btn.dt_transparent_background.dt_masks_enable_toggle {
+	margin-left: 1px;
+	min-width: 1.1em;
+	min-height: 1.2em;
+}
+
+/* botón de módulo de máscara */
+#masks-docked-panel #blending-tabs .dt_module_btn:checked,
+.dt_plugin_ui #blending-tabs .dt_module_btn:checked,
+.dt_masks_floating #module-header .dt_module_btn.dt_transparent_background:first-child:checked,
+.dt_lib_masks_flexi_host #module-header .dt_module_btn.dt_transparent_background:first-child:checked {
+	background-image: none;
+	background-color: @field_selected_bg;
+	border-bottom-color: @grey_90;
+}
+
+/* botón de módulo de máscara */
+.dt_plugin_ui #blending-tabs .dt_module_btn:hover,
+#masks-docked-panel #blending-tabs .dt_module_btn:hover,
+.dt_lib_masks_flexi_host #module-header .dt_module_btn.dt_transparent_background:first-child:hover,
+.dt_lib_masks_flexi_host #module-header .dt_module_btn.dt_transparent_background:first-child:checked:hover {
+	background-color: alpha(@button_hover_bg, 0.5);
+	border-bottom-color:  yellow;
+}
+
+#masks-docked-panel.dt_masks_right #masks-focus-row,
+#masks-docked-panel.dt_masks_left #masks-focus-row {
+	padding-left: 1em;
+}
+
+#masks-host-content #masks-focus-row {
+	background: linear-gradient(90deg, @grey_20 0%, @grey_30 40%, @grey_15 100%);
+}
+
+.dt_masks_focus_icon {
+	color: @grey_85;
+}
+
+/* nombre de módulo enfocado */
+.dt_masks_focus_module {
+	color: @grey_85;
+	text-shadow: 1px 1px 2px black;
+}
+
+/* controles de capa */
+#masks-docked-panel button.dt_masks_eye,
+#masks-docked-panel button.dt_masks_invert,
+#masks-docked-panel button.dt_masks_operator,
+#blending-box button.dt_masks_eye,
+#blending-box button.dt_masks_invert,
+#blending-box button.dt_masks_operator {
+	color: @grey_75;
+}
+
+#masks-docked-panel .dt_masks_eye.dt_masks_disabled,
+#masks-docked-panel .dt_masks_invert.dt_masks_inverted,
+#blending-box .dt_masks_eye.dt_masks_disabled,
+#blending-box .dt_masks_invert.dt_masks_inverted {
+	border-radius: 4px;
+	color: @grey_90;
+	background-color: alpha(@field_selected_bg, .7);
+}
+
+#blending-box button.dt_masks_operator:hover,
+#masks-docked-panel button.dt_masks_operator:hover {
+	background-color: alpha(@button_hover_bg, 0.5);
+}
+
+/* puntero en forma de barra en listado de máscaras se cambia a la izquierda */
+.dt_masks_row_header.dt_masks_hovered,
+.dt_masks_group_header.dt_masks_hovered {
+	box-shadow: inset 3px 0 @ui_hover;
+}
+
+/* evita interferencia con el puntero en el lado derecho */
+#masks-docked-panel button.dt_masks_eye {
+	margin-right: 4px;
+}
+
+/* texto pequeño de las capas de máscaras mas nítido  */
+.dt_masks_list .dt_masks_row_header .dt_masks_row_name,
+.dt_masks_list .dt_masks_row_header .dt_masks_row_name label {
+	font-family: "Roboto", "SF Pro Text", "Ubuntu", "IPAPGothic", "Cantarell", "Arial", "Arial Unicode MS", "Segoe UI", sans-serif;
+	font-size: 12px;
+	text-shadow: 1px 1px 2px black;
+}
+
+/* ramas del arbol de máscaras */
+.dt_masks_header {
+	outline-color: alpha(@field_selected_bg, .7);
+}
+
+/* listado de mascaras */
+#blending-box .dt_masks_group_block .dt_masks_root{
+	background-color: @blending_panel_bg;
+}
+
+#blending-box #masks-list-area {
+	background-color: @transparent;
+}
+
+/* borde sobre la capa seleccionada del listado de máscaras */
+.dt_masks_frame {
+	border-color:  alpha(@button_hover_bg, 0.9);
+	border-radius: 4px;
+}
+
+#blending-box #collapsible {
+	background-color: @blending_panel_bg;
+}
+
+/* slider de máscaras */
+#collapse-block #bauhaus-slider,
+#blending-box #bauhaus-slider {
+	padding: 0 .25em;
+}
+
+#blending-box #bauhaus-slider {
+	margin-left: 0;
+	background: linear-gradient(90deg, transparent, shade(@blending_panel_bg, 1.2));
+}
+
+#masks-docked-panel #collapsible #bauhaus-slider {
+	padding: 0px 4px;
+}
+
+#masks-docked-panel #collapsible .dt_gslider_multivalue {
+	padding: 4px 0;
+}
+
+/* expansores de secciones de máscara */
+#blending-box .dt_transparent_background.dt_module_btn:checked {
+	background: linear-gradient(180deg, @grey_30 20%, @grey_45);
+	color: azure;
+	border-radius: .3em;
+}
+
+#blending-box #bauhaus-slider:hover,
+#blending-box .dt_transparent_background.dt_module_btn:checked:hover,
+#masks-docked-panel #bauhaus-slider:hover,
+.dt_plugin_ui_main #bauhaus-slider:hover,
+#collapsible #bauhaus-slider:hover,
+#masks-selection-area .dt_bauhaus:hover {
+	color: @ui_hover;
+}
+
+/* reset de afinado de máscara */
+#blending-box  .dt_module_expanded .dt_module_btn:not(.toggle):nth-child(3):hover {
+	color:red;
+}
+
+/* separador de área de listado de máscaras */
+#masks-split > separator {
+	min-height: 3px;
+	margin: 0 4em;
+	border-radius: 4px;
+	background-color: alpha(@grey_30, .6);
+  	transition: background 300ms ease; 
+}
+
+#masks-split > separator:hover {
+	background-color: alpha(@ui_hover, .8);
+}
+
+#masks-selection-area {
+	margin: .05em;
+	padding: .1em;
+}
+
+#masks-selection-area .dt_section_label {
+	padding: 0;
+	margin: 0;
+	border-color: @grey_40;
+	background: transparent;
+	background-repeat: repeat;
+	background-size: cover;
+	background-position: center;
+	background-image: url("../pixmaps/thematic_images/header.png");
+}
+
+/* texto dinamico al recorrer las mascaras dibujadas */
+#masks-selection-area .dt_masks_peek,
+#masks-selection-area .dt_masks_peek label {
+	color: yellow;
+	background: transparent;
+	text-shadow: 1px 1px black;
+}
+
+#masks-docked-panel #collapse-block,
+#blending-box #collapse-block {
+	border-color: @grey_30;
+	border-top-color: @grey_15;
+}
+
+.dt_masks_channel_add, .dt_masks_toolbar_add .dt_module_btn.toggle {
+	border-radius: .2em;
+}
+
+.dt_masks_channel_add label {
+	text-shadow: 1px 1px black;
+}
+
+/* ===============================================*/
 /* configuracion por defecto de iconos de módulos */
 .dt_icon {
 	background-image: none;
