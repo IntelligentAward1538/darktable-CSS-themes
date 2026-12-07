@@ -31,7 +31,7 @@ If the interface appears distorted compared to the screenshots, check the follow
 - GUI controls and text DPI<br>
 The latter depends on your resolution and the size of your monitor in inches. <br>
 
-<img width="658" height="375" alt="Captura_05" src="https://github.com/user-attachments/assets/fd6fcc9a-449c-4b3f-80a2-073d2aeed918" />
+<img width="658" height="375" alt="Captura_05" src="https://github.com/user-attachments/assets/96d6c40f-bd45-4d7b-bc03-28b8f035e984" />
 
 A different appearance has been intentionally defined depending on the states of the elements:<br>
 - Photo selected/not selected.<br>
@@ -81,8 +81,8 @@ Different backgrounds and borders have also been chosen depending on the full vi
 
 The screenshots included here are intended to show what all the panels look like<sup>(2)</sup>, but if you need a development environment that is as neutral as possible, you can use the keyboard shortcuts mentioned above to maximise the development area and leave only the development modules panel visible.
 
-<p align="center"><img width="2560" height="1440" alt="Captura_01" src="https://github.com/user-attachments/assets/50749332-8c56-4414-907a-eba1e1697893" /></p>
-<p align="center"><img width="2560" height="1440" alt="Captura_02" src="https://github.com/user-attachments/assets/75c1c1ce-58e2-484e-95a6-9978481ea15d" /></p>
+<p align="center"><img width="2560" height="1440" alt="Captura_01" src="https://github.com/user-attachments/assets/40df464f-adc6-4c80-b783-36b32ba9aa16" /></p>
+<p align="center"><img width="2560" height="1440" alt="Captura_02" src="https://github.com/user-attachments/assets/d2ecbfad-9d2f-4304-927d-d2f2b56de750" /></p>
 		
 # 2) ___Light Metal___<br>
 
@@ -91,10 +91,11 @@ A neutral gray theme prevents the colors and brightness of the interface from di
 The delineation of elements, simulated relief, and metallic reflections create a sense of depth, as well as a dynamic response—sometimes accentuated—that makes it easier to locate elements and reduces eye strain.<br>
 While 'Dark Metal' is ideal for a novice user, “Light Metal” is geared toward a more advanced user seeking a balance between visual comfort and neutrality.<br>
 'Light Metal.css', like “darktable-icons-grey.css,” modifies the base theme “darktable.css” to create the new look. This reduces maintenance, although it requires more precise declarations.<br>
+
 ## <b>LM Screenshots:</b> 
 
-<p align="center"><img width="2560" height="1440" alt="Captura_03" src="https://github.com/user-attachments/assets/0c595375-7ba8-4368-afe5-b04ce5b90650" /></p>
-<p align="center"><img width="2560" height="1440" alt="Captura_04" src="https://github.com/user-attachments/assets/f8245c29-adf6-41e8-9716-0256920b8b5d" /></p>
+<p align="center"><img width="2560" height="1440" alt="Captura_03" src="https://github.com/user-attachments/assets/c762d4c7-b3b4-4350-9466-a855528e0209" /></p>
+<p align="center"><img width="2560" height="1440" alt="Captura_04" src="https://github.com/user-attachments/assets/354ff975-e057-49b0-b4cf-68c1e7412d43" /></p>
 
 ---
 
