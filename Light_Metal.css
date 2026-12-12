@@ -3,9 +3,9 @@
 	***  Light Metal 5.8  ***
 	=========================
 
-	Custom theme for darktable v5.8 / V5.7.0+2501
+	Custom theme for darktable v5.8 / V5.7.0+2627
 	@IntelligentAward1538
-	rev. 2026.12.07
+	rev. 2026.12.12
 
 	Rights:
 	This file is free software: you can redistribute it and/or modify
@@ -345,6 +345,17 @@ window {
 /* atenua texto de nº de elementos seleccionados en barra superior */
 #header-toolbar box>label:last-child {
 	color: @grey_85;
+}
+
+#top-hinter,
+#top-hinter box {
+	margin:0;
+	padding: .05em;
+}
+
+/* logo se desplaza hacia arriba */
+#top-hinter>box:first-child {
+	margin: -16px 0 0 0;
 }
 
 /* oculta Logo X segundos despues de dibujarse */
