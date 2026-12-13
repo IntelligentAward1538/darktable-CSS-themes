@@ -355,7 +355,7 @@ window {
 
 /* logo se desplaza hacia arriba */
 #top-hinter>box:first-child {
-	margin: -16px 0 0 0;
+	margin: -12px 0 0 0;
 }
 
 /* oculta Logo X segundos despues de dibujarse */
